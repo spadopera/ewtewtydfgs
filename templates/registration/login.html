@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<div class="hello">
+    <div class="hello__art">
+        <span class="blob blob--a"></span><span class="blob blob--b"></span><span class="blob blob--c"></span>
+        <p class="hello__quote">«Записанная задача — уже наполовину решённая».</p>
+    </div>
+    <form class="sheet hello__form" method="post">
+        {% csrf_token %}
+        <h1>Добро пожаловать</h1>
+        <p class="soft">Войдите под своей учётной записью.</p>
+        {% if form.non_field_errors %}<div class="oops">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+        <label for="id_username">Логин</label>
+        {{ form.username }}
+        <label for="id_password">Пароль</label>
+        {{ form.password }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="pill pill--wide" type="submit">Войти</button>
+    </form>
+</div>
+{% endblock %}

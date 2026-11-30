@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{% if object %}Изменение{% else %}Новая задача{% endif %}{% endblock %}
+{% block content %}
+<form class="sheet paper" method="post" novalidate>
+    {% csrf_token %}
+    <h1>{% if object %}Изменение задачи{% else %}Новая задача{% endif %}</h1>
+    {% if form.errors %}<div class="oops">Проверьте отмеченные поля.</div>{% endif %}
+    {% for field in form %}
+    <div class="box{% if field.errors %} box--bad{% endif %}">
+        <label>{{ field.label }}</label>
+        {{ field }}
+        {% for error in field.errors %}<p class="box__err">{{ error }}</p>{% endfor %}
+    </div>
+    {% endfor %}
+    <div class="row">
+        <button class="pill" type="submit">Сохранить</button>
+        <a class="pill pill--ghost" href="{% if object %}{{ object.get_absolute_url }}{% else %}{% url 'tasks:list' %}{% endif %}">Отмена</a>
+    </div>
+</form>
+{% endblock %}

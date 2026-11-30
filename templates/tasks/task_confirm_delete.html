@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Удаление{% endblock %}
+{% block content %}
+<form class="sheet paper paper--warn" method="post">
+    {% csrf_token %}
+    <h1>Удалить задачу?</h1>
+    <p>«{{ object.title }}» исчезнет из списка навсегда.</p>
+    <div class="row">
+        <button class="pill pill--red" type="submit">Удалить</button>
+        <a class="pill pill--ghost" href="{{ object.get_absolute_url }}">Оставить</a>
+    </div>
+</form>
+{% endblock %}

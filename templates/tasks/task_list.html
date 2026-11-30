@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Мои задачи{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>Мои задачи</h1>
+        <p class="soft">Выполнено {{ done }} из {{ total }}</p>
+        <div class="meter"><span style="width: {{ progress }}%"></span></div>
+    </div>
+    <a class="pill" href="{% url 'tasks:create' %}">+ Добавить задачу</a>
+</section>
+
+<nav class="chips">
+    <a class="chip{% if not selected_status %} chip--on{% endif %}" href="{% url 'tasks:list' %}">Все</a>
+    {% for code, name in status_choices %}
+    <a class="chip chip--{{ code }}{% if selected_status == code %} chip--on{% endif %}" href="?status={{ code }}">{{ name }}</a>
+    {% endfor %}
+</nav>
+
+{% if object_list %}
+<div class="cards">
+    {% for task in object_list %}
+    <article class="card card--{{ task.status }}">
+        <span class="tag tag--{{ task.status }}">{{ task.get_status_display }}</span>
+        <h2><a href="{% url 'tasks:detail' task.pk %}">{{ task.title }}</a></h2>
+        <p class="soft">Создана {{ task.created_at|date:"j E, H:i" }}</p>
+        <div class="card__links">
+            <a href="{% url 'tasks:detail' task.pk %}">Подробнее</a>
+            <a href="{% url 'tasks:update' task.pk %}">Изменить</a>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% if page_obj.has_other_pages %}
+<nav class="pages">
+    {% if page_obj.has_previous %}<a class="pill pill--ghost" href="?{% if selected_status %}status={{ selected_status }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">‹ Назад</a>{% endif %}
+    <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a class="pill pill--ghost" href="?{% if selected_status %}status={{ selected_status }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Дальше ›</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}
+<div class="sheet empty">
+    <h2>Здесь пока пусто</h2>
+    <p class="soft">{% if selected_status %}С таким статусом задач нет.{% else %}Добавьте первую задачу.{% endif %}</p>
+    <a class="pill" href="{% url 'tasks:create' %}">+ Добавить задачу</a>
+</div>
+{% endif %}
+{% endblock %}

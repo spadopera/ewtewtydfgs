@@ -1,0 +1,35 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Планер задач: список дел со статусами «Новая», «В работе» и «Выполнена»">
+    <title>{% block title %}Планер{% endblock %} | Планер задач</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="bar">
+    <div class="wrap bar__in">
+        <a class="logo" href="{% url 'tasks:list' %}"><span class="logo__dot"></span>Планер<em>задач</em></a>
+        {% if user.is_authenticated %}
+        <nav class="links">
+            <a href="{% url 'tasks:list' %}">Список</a>
+            <a href="{% url 'tasks:create' %}">Добавить</a>
+            {% if user.is_staff %}<a href="{% url 'admin:index' %}">Админка</a>{% endif %}
+        </nav>
+        <div class="who">
+            <span class="who__name">{{ user.first_name|default:user.username }}</span>
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button class="pill pill--ghost" type="submit">Выход</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</header>
+<main class="wrap stage">
+    {% block content %}{% endblock %}
+</main>
+<footer class="wrap note">Планер задач · УП.09.01 · Закирова В. М., ИС-24/11</footer>
+</body>
+</html>

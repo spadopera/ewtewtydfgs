@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}{{ object.title }}{% endblock %}
+{% block content %}
+<article class="sheet paper">
+    <a class="back" href="{% url 'tasks:list' %}">‹ ко всем задачам</a>
+    <span class="tag tag--{{ object.status }}">{{ object.get_status_display }}</span>
+    <h1>{{ object.title }}</h1>
+    <div class="paper__text">{{ object.description|default:"Без описания."|linebreaksbr }}</div>
+    <ul class="dates">
+        <li>Создана<br><b>{{ object.created_at|date:"d.m.Y H:i" }}</b></li>
+        <li>Изменена<br><b>{{ object.updated_at|date:"d.m.Y H:i" }}</b></li>
+    </ul>
+    <div class="row">
+        <a class="pill" href="{% url 'tasks:update' object.pk %}">Изменить</a>
+        <a class="pill pill--red" href="{% url 'tasks:delete' object.pk %}">Удалить</a>
+    </div>
+</article>
+{% endblock %}
